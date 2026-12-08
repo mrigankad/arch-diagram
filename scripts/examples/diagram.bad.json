@@ -1,0 +1,36 @@
+{
+  "title": "Platform overview",
+  "direction": "sideways",
+  "layers": [
+    {"id": "client", "name": "Client", "colour": "#3B6E8F"},
+    {"id": "services", "name": "Services", "colour": "#3B6E8F"},
+    {"id": "data", "name": "Data", "colour": "#4A6B3A"}
+  ],
+  "nodes": [
+    {"id": "n1", "name": "Web app", "layer": "client"},
+    {"id": "n2", "name": "Web app", "layer": "client"},
+    {"id": "n3", "name": "Order service", "layer": "services"},
+    {"id": "n4", "name": "Billing", "layer": "services"},
+    {"id": "n5", "name": "Customer store", "layer": "data"},
+    {"id": "n6", "name": "Audit store", "layer": "data"},
+    {"id": "n7", "name": "Search", "layer": "services"},
+    {"id": "n8", "name": "Notifier", "layer": "services"},
+    {"id": "n9", "name": "Mail relay", "layer": "services"},
+    {"id": "n10", "name": "Cache", "layer": "data"},
+    {"id": "n11", "name": "Reports", "layer": "services"},
+    {"id": "n12", "name": "Scheduler", "layer": "services"},
+    {"id": "n13", "name": "Config", "layer": "data"},
+    {"id": "n14", "name": "Lonely box", "layer": "data"}
+  ],
+  "edges": [
+    {"id": "e1", "from": "n1", "to": "n3", "label": ""},
+    {"id": "e2", "from": "n3", "to": "n5", "label": "data"},
+    {"id": "e3", "from": "n1", "to": "n5", "label": "reads customer from"},
+    {"id": "e4", "from": "n4", "to": "n6", "label": "writes audit event to"},
+    {"id": "e5", "from": "n3", "to": "n99", "label": "calls"}
+  ],
+  "flow": [
+    {"step": 1, "edge": "e1", "text": "Web app calls the order service."},
+    {"step": 3, "edge": "e2", "text": "Order service writes to the store."}
+  ]
+}
